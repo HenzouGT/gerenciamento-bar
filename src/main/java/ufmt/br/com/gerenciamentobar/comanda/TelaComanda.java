@@ -28,23 +28,29 @@ public class TelaComanda extends javax.swing.JPanel {
 
         jScrollPane1 = new javax.swing.JScrollPane();
         jTable1 = new javax.swing.JTable();
+        btnIniciarComanda = new javax.swing.JButton();
+        btnAdicionarProduto = new javax.swing.JButton();
+        btnRemoverProduto = new javax.swing.JButton();
+        btnFecharComanda = new javax.swing.JButton();
+        btnAlterarCliente = new javax.swing.JButton();
+        btnAlterarFuncionario = new javax.swing.JButton();
 
         jTable1.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
-                {null, null, null, null, null, null},
-                {null, null, null, null, null, null},
-                {null, null, null, null, null, null},
-                {null, null, null, null, null, null}
+                {null, null, null, null, null, null, null, null, null},
+                {null, null, null, null, null, null, null, null, null},
+                {null, null, null, null, null, null, null, null, null},
+                {null, null, null, null, null, null, null, null, null}
             },
             new String [] {
-                "ID", "Início", "Fim", "Nome Cliente", "Status", "Funcionário Responsável"
+                "ID", "Início", "Fim", "Produtos", "Nome Cliente", "Status", "Funcionário", "Mesa de Sinuca", "Total"
             }
         ) {
             Class[] types = new Class [] {
-                java.lang.Long.class, java.lang.Object.class, java.lang.Object.class, java.lang.String.class, java.lang.Object.class, java.lang.Object.class
+                java.lang.Long.class, java.lang.Object.class, java.lang.Object.class, java.lang.Integer.class, java.lang.String.class, java.lang.Object.class, java.lang.String.class, java.lang.Integer.class, java.lang.Object.class
             };
             boolean[] canEdit = new boolean [] {
-                false, false, false, false, false, true
+                false, false, false, false, false, false, false, false, false
             };
 
             public Class getColumnClass(int columnIndex) {
@@ -57,26 +63,81 @@ public class TelaComanda extends javax.swing.JPanel {
         });
         jScrollPane1.setViewportView(jTable1);
 
+        btnIniciarComanda.setText("Iniciar Comanda");
+        btnIniciarComanda.addActionListener(this::btnIniciarComandaActionPerformed);
+
+        btnAdicionarProduto.setText("Adicionar Produto");
+        btnAdicionarProduto.addActionListener(this::btnAdicionarProdutoActionPerformed);
+
+        btnRemoverProduto.setText("Remover Produto");
+
+        btnFecharComanda.setText("Fechar Comanda");
+        btnFecharComanda.addActionListener(this::btnFecharComandaActionPerformed);
+
+        btnAlterarCliente.setText("Alterar Cliente");
+
+        btnAlterarFuncionario.setText("Alterar Funcionário");
+
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(this);
         this.setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
-                .addGap(27, 27, 27)
-                .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 1073, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(26, Short.MAX_VALUE))
+                .addGap(247, 247, 247)
+                .addComponent(btnIniciarComanda)
+                .addGap(18, 18, 18)
+                .addComponent(btnFecharComanda)
+                .addGap(18, 18, 18)
+                .addComponent(btnAdicionarProduto)
+                .addGap(18, 18, 18)
+                .addComponent(btnRemoverProduto)
+                .addGap(18, 18, 18)
+                .addComponent(btnAlterarCliente)
+                .addGap(18, 18, 18)
+                .addComponent(btnAlterarFuncionario)
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
+                .addContainerGap(33, Short.MAX_VALUE)
+                .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 1397, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(21, 21, 21))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
-                .addContainerGap(286, Short.MAX_VALUE)
+                .addGap(84, 84, 84)
                 .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 263, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(129, 129, 129))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 288, Short.MAX_VALUE)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(btnIniciarComanda)
+                    .addComponent(btnAdicionarProduto)
+                    .addComponent(btnRemoverProduto)
+                    .addComponent(btnFecharComanda)
+                    .addComponent(btnAlterarCliente)
+                    .addComponent(btnAlterarFuncionario))
+                .addGap(60, 60, 60))
         );
     }// </editor-fold>//GEN-END:initComponents
 
+    private void btnIniciarComandaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnIniciarComandaActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_btnIniciarComandaActionPerformed
+
+    private void btnAdicionarProdutoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnAdicionarProdutoActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_btnAdicionarProdutoActionPerformed
+
+    private void btnFecharComandaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnFecharComandaActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_btnFecharComandaActionPerformed
+
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JButton btnAdicionarProduto;
+    private javax.swing.JButton btnAlterarCliente;
+    private javax.swing.JButton btnAlterarFuncionario;
+    private javax.swing.JButton btnFecharComanda;
+    private javax.swing.JButton btnIniciarComanda;
+    private javax.swing.JButton btnRemoverProduto;
     private javax.swing.JScrollPane jScrollPane1;
     private javax.swing.JTable jTable1;
     // End of variables declaration//GEN-END:variables

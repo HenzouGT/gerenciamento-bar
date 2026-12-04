@@ -7,7 +7,6 @@ package ufmt.br.com.gerenciamentobar.comanda.dto;
 import java.time.LocalDateTime;
 import java.util.List;
 import ufmt.br.com.gerenciamentobar.comanda.StatusComanda;
-import ufmt.br.com.gerenciamentobar.sinuca.dto.ResumoUsoMesaSinucaDTO;
 
 /**
  *
@@ -20,7 +19,6 @@ public record ResumoComandaDTO(
     StatusComanda status,
     String nomeCliente,
     Long funcionarioResponsavelId,
-    List<ResumoItemComandaDTO> itens,
-    List<ResumoUsoMesaSinucaDTO> usoMesasSinuca
+    List<ResumoItemComandaDTO> itens
 ) {
 }

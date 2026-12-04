@@ -6,7 +6,6 @@ package ufmt.br.com.gerenciamentobar.comanda.dto;
 
 import java.util.List;
 import ufmt.br.com.gerenciamentobar.funcionario.Funcionario;
-import ufmt.br.com.gerenciamentobar.sinuca.dto.ResumoUsoMesaSinucaDTO;
 
 /**
  *
@@ -16,7 +15,6 @@ public record EditarComandaDTO(
     Long id,
     String nomeCliente,
     Funcionario funcionarioResponsavel,
-    List<ResumoItemComandaDTO> itens,
-    List<ResumoUsoMesaSinucaDTO> usoMesasSinuca
+    List<ResumoItemComandaDTO> itens
 ) {
 }

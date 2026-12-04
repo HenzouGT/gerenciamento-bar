@@ -12,7 +12,6 @@ import java.time.LocalDateTime;
 import java.math.BigDecimal;
 import java.util.Optional;
 import ufmt.br.com.gerenciamentobar.sinuca.MesaSinuca;
-import ufmt.br.com.gerenciamentobar.sinuca.UsoMesaSinuca;
 
 /**
  *
@@ -26,7 +25,6 @@ public class Comanda {
     private String nomeCliente;
     private Funcionario funcionarioResponsavel;
     private List<ItemComanda> itens = new ArrayList<>();
-    private List<UsoMesaSinuca> usoMesasSinuca = new ArrayList<>();
     
     public void setId(Long id) {
         this.id = id;
@@ -34,6 +32,14 @@ public class Comanda {
     
     public Long getId() {
         return id;
+    }
+    
+    public void setNomeCliente(String nomeCliente) {
+        this.nomeCliente = nomeCliente;
+    }
+    
+    public String getNomeCliente() {
+        return nomeCliente;
     }
     
     public void iniciarComanda(LocalDateTime dataHoraAbertura, String nomeCliente) {
@@ -45,7 +51,6 @@ public class Comanda {
     public void fecharComanda(LocalDateTime dataHoraFechamento) {
         LocalDateTime horaFim = LocalDateTime.now();
         
-        usoMesasSinuca.forEach(uso -> uso.encerrarUso(horaFim));
         this.dataHoraFechamento = dataHoraFechamento;
         this.status = StatusComanda.FECHADA;
     }
@@ -59,11 +64,6 @@ public class Comanda {
         return funcionarioResponsavel;
     }
 
-    public void adicionarUsoMesaSinuca(MesaSinuca mesaSinuca) {
-        UsoMesaSinuca usoMesaSinuca = new UsoMesaSinuca(mesaSinuca);
-        usoMesasSinuca.add(usoMesaSinuca);
-    }
-    
     public void adicionarItem(Produto produto, int quantidade) {
         Optional<ItemComanda> itemExistente = itens
                 .stream()
@@ -93,20 +93,10 @@ public class Comanda {
         itens.remove(item);        
     }
     
-    public BigDecimal calcularTotalProdutos() {
+    public BigDecimal calcularTotal() {
         return itens.stream()
                 .map(ItemComanda::getSubtotal)
                 .reduce(BigDecimal.ZERO, BigDecimal::add); 
-    }
-    
-    public BigDecimal calcularTotalSinuca() {
-        return usoMesasSinuca.stream()
-                .map(UsoMesaSinuca::getValorTotal)
-                .reduce(BigDecimal.ZERO, BigDecimal::add); 
-    }
-    
-    public BigDecimal calcularTotal() {
-        return calcularTotalProdutos().add(calcularTotalSinuca());
     }
     
     public List<ItemComanda> getItens() {
