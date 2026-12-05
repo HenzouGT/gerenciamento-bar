@@ -8,6 +8,10 @@ import ufmt.br.com.gerenciamentobar.comanda.ComandaRepository;
 import ufmt.br.com.gerenciamentobar.comanda.ComandaService;
 import ufmt.br.com.gerenciamentobar.comanda.ComandaServiceImpl;
 import ufmt.br.com.gerenciamentobar.comanda.PostgresComandaRepository;
+import ufmt.br.com.gerenciamentobar.fornecedor.FornecedorRepository;
+import ufmt.br.com.gerenciamentobar.fornecedor.FornecedorService;
+import ufmt.br.com.gerenciamentobar.fornecedor.FornecedorServiceImpl;
+import ufmt.br.com.gerenciamentobar.fornecedor.PostgresFornecedorRepository;
 import ufmt.br.com.gerenciamentobar.funcionario.FuncionarioService;
 import ufmt.br.com.gerenciamentobar.funcionario.FuncionarioServiceImpl;
 import ufmt.br.com.gerenciamentobar.funcionario.FuncionarioRepository;
@@ -50,5 +54,10 @@ public final class ServiceFactory {
         FuncionarioRepository funcionarioRepository = new PostgresFuncionarioRepository();
         ProdutoRepository produtoRepository = new PostgresProdutoRepository();
         return new ComandaServiceImpl(repository, funcionarioRepository, produtoRepository);
+    }
+    
+    public FornecedorService criarFornecedorService() {
+        FornecedorRepository repository = new PostgresFornecedorRepository();
+        return new FornecedorServiceImpl(repository);
     }
 }

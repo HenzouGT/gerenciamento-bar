@@ -34,6 +34,24 @@ CREATE TABLE produto (
         CHECK (quantidade_estoque >= 0)
 );
 
+CREATE TABLE fornecedor (
+    id BIGINT GENERATED ALWAYS AS IDENTITY,
+    nome VARCHAR(150) NOT NULL,
+    cnpj VARCHAR(14) NOT NULL,
+    telefone VARCHAR(20),
+    email VARCHAR(150) NOT NULL,
+    ativo BOOLEAN NOT NULL DEFAULT TRUE,
+
+    CONSTRAINT pk_fornecedor PRIMARY KEY (id),
+    CONSTRAINT uq_fornecedor_cnpj UNIQUE (cnpj),
+    CONSTRAINT ck_fornecedor_nome_nao_vazio
+        CHECK (BTRIM(nome) <> ''),
+    CONSTRAINT ck_fornecedor_cnpj_nao_vazio
+        CHECK (BTRIM(cnpj) <> ''),
+    CONSTRAINT ck_fornecedor_email_nao_vazio
+        CHECK (BTRIM(email) <> '')
+);
+
 CREATE TABLE funcionario (
     id BIGINT GENERATED ALWAYS AS IDENTITY,
     nome VARCHAR(150) NOT NULL,
