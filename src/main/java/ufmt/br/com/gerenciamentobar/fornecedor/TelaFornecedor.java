@@ -66,7 +66,7 @@ public class TelaFornecedor extends javax.swing.JFrame {
         lblEmail = new javax.swing.JLabel();
         jLabel1 = new javax.swing.JLabel();
 
-        setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+        setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
 
         tblFornecedores.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {

@@ -89,7 +89,7 @@ public class TelaComanda extends javax.swing.JFrame {
         spnQuantidade = new javax.swing.JSpinner();
         jLabel5 = new javax.swing.JLabel();
 
-        setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+        setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
 
         tblItensComanda.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {

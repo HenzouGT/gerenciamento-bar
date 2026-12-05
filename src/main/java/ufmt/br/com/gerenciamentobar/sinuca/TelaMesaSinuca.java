@@ -68,7 +68,7 @@ public class TelaMesaSinuca extends javax.swing.JFrame {
         btnOcupar = new javax.swing.JButton();
         btnExcluir = new javax.swing.JButton();
 
-        setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+        setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
 
         btnCriar1.setText("Criar");
         btnCriar1.addActionListener(this::btnCriar1ActionPerformed);

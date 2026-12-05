@@ -63,14 +63,14 @@ public class TelaProduto extends javax.swing.JFrame {
         btnCriar = new javax.swing.JButton();
         btnEditar = new javax.swing.JButton();
         btnAtivar = new javax.swing.JButton();
-        btnExcluir = new javax.swing.JButton();
         txtNome = new javax.swing.JTextField();
         ftxtPreco = new javax.swing.JFormattedTextField();
         spnQuantidade = new javax.swing.JSpinner();
         chkAtivo = new javax.swing.JCheckBox();
         lblAtivo = new javax.swing.JLabel();
+        btnExcluir = new javax.swing.JButton();
 
-        setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+        setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
 
         lblPreco.setText("Preço:");
 
@@ -132,9 +132,6 @@ public class TelaProduto extends javax.swing.JFrame {
         btnAtivar.setText("Ativar");
         btnAtivar.addActionListener(this::btnAtivarActionPerformed);
 
-        btnExcluir.setText("Excluir");
-        btnExcluir.addActionListener(this::btnExcluirActionPerformed);
-
         txtNome.addActionListener(this::txtNomeActionPerformed);
 
         ftxtPreco.addActionListener(this::ftxtPrecoActionPerformed);
@@ -142,6 +139,9 @@ public class TelaProduto extends javax.swing.JFrame {
         chkAtivo.addActionListener(this::chkAtivoActionPerformed);
 
         lblAtivo.setText("Ativo:");
+
+        btnExcluir.setText("Excluir");
+        btnExcluir.addActionListener(this::btnExcluirActionPerformed);
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
