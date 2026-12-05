@@ -6,17 +6,35 @@ package ufmt.br.com.gerenciamentobar.comanda;
 
 import java.util.List;
 import java.util.Optional;
+import ufmt.br.com.gerenciamentobar.produto.Produto;
 
 /**
  *
  * @author HenzouGT
  */
 public interface ComandaRepository {
-    public Comanda criar(Comanda comanda);
+    Comanda criar(Comanda comanda);
+    
+    Comanda editar(Long id, Comanda comanda);
+    
+    void cancelar(Long id, Comanda comanda);
+    
+    void fechar(Long id, Comanda comanda);
     
     public List<Comanda> buscarTodos();
     
     public Optional<Comanda> buscarPorId(Long id);
     
-    public Comanda editar(Long id, Comanda comanda);        
+    public void adicionarProduto(
+        Long comandaId,
+        ItemComanda item,
+        Produto produto
+    );
+    
+    public void removerProduto(
+        Long comandaId,
+        ItemComanda item,
+        Produto produto
+    );
+    
 }

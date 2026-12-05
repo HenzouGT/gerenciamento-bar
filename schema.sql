@@ -119,49 +119,10 @@ CREATE TABLE item_comanda (
         CHECK (subtotal = ROUND(preco_unitario * quantidade, 2))
 );
 
-CREATE TABLE uso_mesa_sinuca (
-    id BIGINT GENERATED ALWAYS AS IDENTITY,
-    hora_inicio TIMESTAMP WITHOUT TIME ZONE NOT NULL,
-    hora_fim TIMESTAMP WITHOUT TIME ZONE,
-    valor_hora_aplicado NUMERIC(12, 2) NOT NULL,
-    valor_total NUMERIC(14, 2),
-    mesa_sinuca_id BIGINT NOT NULL,
-    comanda_id BIGINT NOT NULL,
-
-    CONSTRAINT pk_uso_mesa_sinuca PRIMARY KEY (id),
-    CONSTRAINT fk_uso_mesa_sinuca_mesa
-        FOREIGN KEY (mesa_sinuca_id)
-        REFERENCES mesa_sinuca (id)
-        ON UPDATE CASCADE
-        ON DELETE RESTRICT,
-    CONSTRAINT fk_uso_mesa_sinuca_comanda
-        FOREIGN KEY (comanda_id)
-        REFERENCES comanda (id)
-        ON UPDATE CASCADE
-        ON DELETE CASCADE,
-    CONSTRAINT ck_uso_mesa_valor_hora_positivo
-        CHECK (valor_hora_aplicado > 0),
-    CONSTRAINT ck_uso_mesa_datas
-        CHECK (hora_fim IS NULL OR hora_fim >= hora_inicio),
-    CONSTRAINT ck_uso_mesa_encerramento
-        CHECK (
-            (hora_fim IS NULL AND valor_total IS NULL)
-            OR (hora_fim IS NOT NULL AND valor_total IS NOT NULL)
-        ),
-    CONSTRAINT ck_uso_mesa_valor_total_nao_negativo
-        CHECK (valor_total IS NULL OR valor_total >= 0)
-);
-
 CREATE INDEX idx_comanda_funcionario_responsavel
     ON comanda (funcionario_responsavel_id);
 
 CREATE INDEX idx_item_comanda_produto
     ON item_comanda (produto_id);
-
-CREATE INDEX idx_uso_mesa_sinuca_mesa
-    ON uso_mesa_sinuca (mesa_sinuca_id);
-
-CREATE INDEX idx_uso_mesa_sinuca_comanda
-    ON uso_mesa_sinuca (comanda_id);
 
 COMMIT;

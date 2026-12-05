@@ -1,20 +1,63 @@
 /*
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JPanel.java to edit this template
+ * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
  */
 package ufmt.br.com.gerenciamentobar.comanda;
+
+import java.awt.Component;
+import java.math.BigDecimal;
+import java.util.List;
+import java.util.Objects;
+import javax.swing.DefaultComboBoxModel;
+import javax.swing.DefaultListCellRenderer;
+import javax.swing.JList;
+import javax.swing.JOptionPane;
+import javax.swing.ListSelectionModel;
+import javax.swing.table.DefaultTableModel;
+import ufmt.br.com.gerenciamentobar.comanda.dto.CriarComandaDTO;
+import ufmt.br.com.gerenciamentobar.comanda.dto.EditarComandaDTO;
+import ufmt.br.com.gerenciamentobar.comanda.dto.ResumoComandaDTO;
+import ufmt.br.com.gerenciamentobar.comanda.dto.ResumoItemComandaDTO;
+import ufmt.br.com.gerenciamentobar.funcionario.FuncionarioService;
+import ufmt.br.com.gerenciamentobar.funcionario.dto.ResumoFuncionarioDTO;
+import ufmt.br.com.gerenciamentobar.produto.ProdutoService;
+import ufmt.br.com.gerenciamentobar.produto.dto.ResumoProdutoDTO;
 
 /**
  *
  * @author HenzouGT
  */
-public class TelaComanda extends javax.swing.JPanel {
+public class TelaComanda extends javax.swing.JFrame {
+    private ComandaService comandaService;
+    private FuncionarioService funcionarioService;
+    private ProdutoService produtoService;
+    private Long comandaSelecionadaId;
+    private List<ResumoItemComandaDTO> itensComanda = List.of();
+    private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(TelaComanda.class.getName());
 
     /**
      * Creates new form TelaComanda
      */
-    public TelaComanda() {
+    public TelaComanda(
+        ComandaService comandaService,
+        FuncionarioService funcionarioService,
+        ProdutoService produtoService
+    ) {
+        this.comandaService = comandaService;
+        this.funcionarioService = funcionarioService;
+        this.produtoService = produtoService;
+        
         initComponents();
+        configurarComponentes();       
+        
+        try {
+            carregarFuncionarios();
+            carregarProdutos();
+            carregarComandas();                        
+            
+        } catch (RuntimeException e) {
+            exibirErro(e);
+        }
     }
 
     /**
@@ -26,31 +69,43 @@ public class TelaComanda extends javax.swing.JPanel {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
+        jScrollPane2 = new javax.swing.JScrollPane();
+        tblItensComanda = new javax.swing.JTable();
         jScrollPane1 = new javax.swing.JScrollPane();
-        jTable1 = new javax.swing.JTable();
+        tblComandas = new javax.swing.JTable();
         btnIniciarComanda = new javax.swing.JButton();
         btnAdicionarProduto = new javax.swing.JButton();
         btnRemoverProduto = new javax.swing.JButton();
         btnFecharComanda = new javax.swing.JButton();
-        btnAlterarCliente = new javax.swing.JButton();
-        btnAlterarFuncionario = new javax.swing.JButton();
+        btnEditarComanda = new javax.swing.JButton();
+        btnCancelarComanda = new javax.swing.JButton();
+        cmbFuncionarios = new javax.swing.JComboBox<>();
+        txtCliente = new javax.swing.JTextField();
+        jLabel1 = new javax.swing.JLabel();
+        jLabel2 = new javax.swing.JLabel();
+        cmbProdutos = new javax.swing.JComboBox<>();
+        jLabel3 = new javax.swing.JLabel();
+        jLabel4 = new javax.swing.JLabel();
+        spnQuantidade = new javax.swing.JSpinner();
 
-        jTable1.setModel(new javax.swing.table.DefaultTableModel(
+        setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+
+        tblItensComanda.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
-                {null, null, null, null, null, null, null, null, null},
-                {null, null, null, null, null, null, null, null, null},
-                {null, null, null, null, null, null, null, null, null},
-                {null, null, null, null, null, null, null, null, null}
+                {null, null, null, null},
+                {null, null, null, null},
+                {null, null, null, null},
+                {null, null, null, null}
             },
             new String [] {
-                "ID", "Início", "Fim", "Produtos", "Nome Cliente", "Status", "Funcionário", "Mesa de Sinuca", "Total"
+                "Produto", "Quantidade", "Preço Unitário", "Subtotal"
             }
         ) {
             Class[] types = new Class [] {
-                java.lang.Long.class, java.lang.Object.class, java.lang.Object.class, java.lang.Integer.class, java.lang.String.class, java.lang.Object.class, java.lang.String.class, java.lang.Integer.class, java.lang.Object.class
+                java.lang.Object.class, java.lang.Integer.class, java.lang.Object.class, java.lang.Object.class
             };
             boolean[] canEdit = new boolean [] {
-                false, false, false, false, false, false, false, false, false
+                false, false, false, false
             };
 
             public Class getColumnClass(int columnIndex) {
@@ -61,7 +116,41 @@ public class TelaComanda extends javax.swing.JPanel {
                 return canEdit [columnIndex];
             }
         });
-        jScrollPane1.setViewportView(jTable1);
+        jScrollPane2.setViewportView(tblItensComanda);
+
+        tblComandas.setModel(new javax.swing.table.DefaultTableModel(
+            new Object [][] {
+                {null, null, null, null, null, null, null, null},
+                {null, null, null, null, null, null, null, null},
+                {null, null, null, null, null, null, null, null},
+                {null, null, null, null, null, null, null, null},
+                {null, null, null, null, null, null, null, null},
+                {null, null, null, null, null, null, null, null},
+                {null, null, null, null, null, null, null, null},
+                {null, null, null, null, null, null, null, null},
+                {null, null, null, null, null, null, null, null},
+                {null, null, null, null, null, null, null, null}
+            },
+            new String [] {
+                "ID", "Início", "Fim", "Itens", "Nome Cliente", "Funcionário", "Status", "Total"
+            }
+        ) {
+            Class[] types = new Class [] {
+                java.lang.Long.class, java.lang.Object.class, java.lang.Object.class, java.lang.Integer.class, java.lang.String.class, java.lang.String.class, java.lang.Object.class, java.lang.Object.class
+            };
+            boolean[] canEdit = new boolean [] {
+                false, false, false, false, false, false, false, false
+            };
+
+            public Class getColumnClass(int columnIndex) {
+                return types [columnIndex];
+            }
+
+            public boolean isCellEditable(int rowIndex, int columnIndex) {
+                return canEdit [columnIndex];
+            }
+        });
+        jScrollPane1.setViewportView(tblComandas);
 
         btnIniciarComanda.setText("Iniciar Comanda");
         btnIniciarComanda.addActionListener(this::btnIniciarComandaActionPerformed);
@@ -70,75 +159,642 @@ public class TelaComanda extends javax.swing.JPanel {
         btnAdicionarProduto.addActionListener(this::btnAdicionarProdutoActionPerformed);
 
         btnRemoverProduto.setText("Remover Produto");
+        btnRemoverProduto.addActionListener(this::btnRemoverProdutoActionPerformed);
 
         btnFecharComanda.setText("Fechar Comanda");
         btnFecharComanda.addActionListener(this::btnFecharComandaActionPerformed);
 
-        btnAlterarCliente.setText("Alterar Cliente");
+        btnEditarComanda.setText("Editar Comanda");
+        btnEditarComanda.addActionListener(this::btnEditarComandaActionPerformed);
 
-        btnAlterarFuncionario.setText("Alterar Funcionário");
+        btnCancelarComanda.setText("Cancelar Comanda");
+        btnCancelarComanda.addActionListener(this::btnCancelarComandaActionPerformed);
 
-        javax.swing.GroupLayout layout = new javax.swing.GroupLayout(this);
-        this.setLayout(layout);
+        cmbFuncionarios.addActionListener(this::cmbFuncionariosActionPerformed);
+
+        jLabel1.setText("Cliente:");
+
+        jLabel2.setText("Funcionário:");
+
+        cmbProdutos.addActionListener(this::cmbProdutosActionPerformed);
+
+        jLabel3.setText("Itens:");
+
+        jLabel4.setText("Quantidade:");
+
+        javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
+        getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
-                .addGap(247, 247, 247)
-                .addComponent(btnIniciarComanda)
-                .addGap(18, 18, 18)
-                .addComponent(btnFecharComanda)
-                .addGap(18, 18, 18)
-                .addComponent(btnAdicionarProduto)
-                .addGap(18, 18, 18)
-                .addComponent(btnRemoverProduto)
-                .addGap(18, 18, 18)
-                .addComponent(btnAlterarCliente)
-                .addGap(18, 18, 18)
-                .addComponent(btnAlterarFuncionario)
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
-                .addContainerGap(33, Short.MAX_VALUE)
-                .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 1397, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(21, 21, 21))
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(layout.createSequentialGroup()
+                        .addGap(290, 290, 290)
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                            .addGroup(layout.createSequentialGroup()
+                                .addComponent(jLabel1)
+                                .addGap(58, 58, 58)
+                                .addComponent(txtCliente, javax.swing.GroupLayout.PREFERRED_SIZE, 657, javax.swing.GroupLayout.PREFERRED_SIZE))
+                            .addGroup(layout.createSequentialGroup()
+                                .addComponent(jLabel2)
+                                .addGap(29, 29, 29)
+                                .addComponent(cmbFuncionarios, 0, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))))
+                    .addGroup(layout.createSequentialGroup()
+                        .addGap(26, 26, 26)
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(jScrollPane2, javax.swing.GroupLayout.PREFERRED_SIZE, 1314, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 1314, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                    .addGroup(layout.createSequentialGroup()
+                        .addGap(305, 305, 305)
+                        .addComponent(jLabel3)
+                        .addGap(29, 29, 29)
+                        .addComponent(cmbProdutos, javax.swing.GroupLayout.PREFERRED_SIZE, 440, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(18, 18, 18)
+                        .addComponent(jLabel4)
+                        .addGap(18, 18, 18)
+                        .addComponent(spnQuantidade, javax.swing.GroupLayout.PREFERRED_SIZE, 80, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addGroup(layout.createSequentialGroup()
+                        .addGap(202, 202, 202)
+                        .addComponent(btnIniciarComanda)
+                        .addGap(18, 18, 18)
+                        .addComponent(btnFecharComanda)
+                        .addGap(18, 18, 18)
+                        .addComponent(btnAdicionarProduto)
+                        .addGap(18, 18, 18)
+                        .addComponent(btnRemoverProduto)
+                        .addGap(18, 18, 18)
+                        .addComponent(btnEditarComanda)
+                        .addGap(18, 18, 18)
+                        .addComponent(btnCancelarComanda)))
+                .addContainerGap(26, Short.MAX_VALUE))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
-                .addGap(84, 84, 84)
+            .addGroup(layout.createSequentialGroup()
+                .addGap(28, 28, 28)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(jLabel1)
+                    .addComponent(txtCliente, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(18, 18, 18)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(jLabel2)
+                    .addComponent(cmbFuncionarios, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(18, 18, 18)
                 .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 263, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 288, Short.MAX_VALUE)
+                .addGap(18, 18, 18)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(jLabel3)
+                    .addComponent(cmbProdutos, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jLabel4)
+                    .addComponent(spnQuantidade, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(18, 18, 18)
+                .addComponent(jScrollPane2, javax.swing.GroupLayout.PREFERRED_SIZE, 236, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 53, Short.MAX_VALUE)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(btnIniciarComanda)
                     .addComponent(btnAdicionarProduto)
                     .addComponent(btnRemoverProduto)
                     .addComponent(btnFecharComanda)
-                    .addComponent(btnAlterarCliente)
-                    .addComponent(btnAlterarFuncionario))
-                .addGap(60, 60, 60))
+                    .addComponent(btnEditarComanda)
+                    .addComponent(btnCancelarComanda))
+                .addGap(75, 75, 75))
         );
+
+        pack();
     }// </editor-fold>//GEN-END:initComponents
 
     private void btnIniciarComandaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnIniciarComandaActionPerformed
         // TODO add your handling code here:
+        try {
+            ResumoFuncionarioDTO funcionario = (ResumoFuncionarioDTO) cmbFuncionarios.getSelectedItem();
+
+            if (funcionario == null) {
+                throw new IllegalArgumentException(
+                    "Selecione um funcionário responsável."
+                );
+            }
+
+            CriarComandaDTO dados =
+                new CriarComandaDTO(
+                    txtCliente.getText(),
+                    funcionario.id()
+                );
+
+            comandaService.iniciarComanda(dados);
+
+            JOptionPane.showMessageDialog(this, "Comanda iniciada com sucesso.");
+
+            limparFormulario();
+            carregarComandas();
+            
+        } catch (RuntimeException e) {
+            exibirErro(e);
+        }
     }//GEN-LAST:event_btnIniciarComandaActionPerformed
 
     private void btnAdicionarProdutoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnAdicionarProdutoActionPerformed
-        // TODO add your handling code here:
+        try {
+            if (comandaSelecionadaId == null) {
+                throw new IllegalArgumentException(
+                    "Selecione uma comanda."
+                );
+            }
+            
+            ResumoProdutoDTO produto = (ResumoProdutoDTO) cmbProdutos.getSelectedItem();
+        
+            if (produto == null) {
+                throw new IllegalArgumentException(
+                    "Selecione um produto."
+                );
+            }
+
+            Long comandaId = comandaSelecionadaId;
+            int quantidade = (Integer) spnQuantidade.getValue();
+            
+            comandaService.adicionarProduto(
+                comandaId,
+                produto.id(),
+                quantidade
+            );
+            
+            JOptionPane.showMessageDialog(this, "Produto adicionado com sucesso.");
+
+            carregarProdutos();
+            carregarComandas();
+            selecionarComandaNaTabela(comandaId);
+            spnQuantidade.setValue(1);
+            
+        } catch (RuntimeException e) {
+            exibirErro(e);
+        }
+        
     }//GEN-LAST:event_btnAdicionarProdutoActionPerformed
 
     private void btnFecharComandaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnFecharComandaActionPerformed
         // TODO add your handling code here:
+        try {
+            if (comandaSelecionadaId == null) {
+                throw new IllegalArgumentException(
+                    "Selecione uma comanda."
+                );
+            }
+            
+            int resposta = JOptionPane.showConfirmDialog(
+                this,
+                "Deseja realmente fechar a comanda?",
+                "Fechar comanda",
+                JOptionPane.YES_NO_OPTION
+            );
+            
+             if (resposta != JOptionPane.YES_OPTION) {
+                return;
+            }
+             
+            Long comandaId = comandaSelecionadaId;
+            BigDecimal total = comandaService.fecharComanda(comandaId);
+            
+            JOptionPane.showMessageDialog(
+                this,
+                "Comanda fechada com sucesso.\nValor total: R$ "
+                + total
+            );
+            
+            carregarProdutos();
+            carregarComandas();
+            selecionarComandaNaTabela(comandaId);
+        
+        } catch (RuntimeException e) {
+            exibirErro(e);
+        }
     }//GEN-LAST:event_btnFecharComandaActionPerformed
 
+    private void btnCancelarComandaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnCancelarComandaActionPerformed
+        try {
+            if (comandaSelecionadaId == null) {
+                throw new IllegalArgumentException(
+                    "Selecione uma comanda."
+                );
+            }
+            
+            int resposta = JOptionPane.showConfirmDialog(
+                this,
+                "Deseja realmente cancelar a comanda?",
+                "Cancelar comanda",
+                JOptionPane.YES_NO_OPTION
+            );
+            
+            if (resposta != JOptionPane.YES_OPTION) {
+                return;
+            }
+            
+            Long comandaId = comandaSelecionadaId;
+            comandaService.cancelarComanda(comandaId);
+            
+            JOptionPane.showMessageDialog(
+                this,
+                "Comanda cancelada com sucesso."
+            );
+            
+            carregarProdutos();
+            carregarComandas();
+            selecionarComandaNaTabela(comandaId);
+            
+        } catch (RuntimeException e) {
+            exibirErro(e);
+        }
+    }//GEN-LAST:event_btnCancelarComandaActionPerformed
 
+    private void cmbFuncionariosActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cmbFuncionariosActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_cmbFuncionariosActionPerformed
+
+    private void cmbProdutosActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cmbProdutosActionPerformed
+        // TODO add your handling code here:
+        if (comandaSelecionadaId == null) {
+            cmbProdutos.setEnabled(false);
+        }
+    }//GEN-LAST:event_cmbProdutosActionPerformed
+
+    private void btnRemoverProdutoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnRemoverProdutoActionPerformed
+        // TODO add your handling code here:
+        try {
+            if (comandaSelecionadaId == null) {
+                throw new IllegalArgumentException(
+                    "Selecione uma comanda."
+                );
+            }
+            
+            ResumoProdutoDTO produto = (ResumoProdutoDTO) cmbProdutos.getSelectedItem();
+            
+            if (produto == null) {
+                throw new IllegalArgumentException(
+                    "Selecione um produto."
+                );
+            }
+            
+            Long comandaId = comandaSelecionadaId;
+            int quantidade = (Integer) spnQuantidade.getValue();
+            
+            comandaService.removerProduto(
+                comandaId,
+                produto.id(),
+                quantidade
+            );
+            
+            JOptionPane.showMessageDialog(this, "Produto removido com sucesso.");
+
+            carregarProdutos();
+            carregarComandas();
+            selecionarComandaNaTabela(comandaId);
+            spnQuantidade.setValue(1);
+            
+        } catch (RuntimeException e) {
+            exibirErro(e);
+        }
+    }//GEN-LAST:event_btnRemoverProdutoActionPerformed
+
+    private void btnEditarComandaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnEditarComandaActionPerformed
+        // TODO add your handling code here:
+        try {               
+            ResumoFuncionarioDTO funcionario = (ResumoFuncionarioDTO) cmbFuncionarios.getSelectedItem();
+
+            if (funcionario == null) {
+                throw new IllegalArgumentException(
+                    "Selecione um funcionário responsável."
+                );
+            }
+            
+            EditarComandaDTO dados = new EditarComandaDTO(
+                txtCliente.getText(),
+                funcionario.id()
+            );
+            
+            comandaService.editarComanda(comandaSelecionadaId, dados);
+            
+            JOptionPane.showMessageDialog(this, "Comanda editada com sucesso.");
+
+            limparFormulario();
+            carregarComandas();
+        
+        } catch (RuntimeException e) {
+            exibirErro(e);
+        }
+        
+    }//GEN-LAST:event_btnEditarComandaActionPerformed
+
+    /**
+     * @param args the command line arguments
+     */    
+
+    private void configurarComponentes() {
+        tblComandas
+            .getSelectionModel()
+            .addListSelectionListener(event -> {
+                if (!event.getValueIsAdjusting()) {
+                    carregarComandaSelecionada();
+                }
+            });
+        tblComandas.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
+        
+        tblItensComanda
+            .getSelectionModel()
+            .addListSelectionListener(event -> {
+                if (!event.getValueIsAdjusting()) {
+                    selecionarProdutoDaTabela();
+                }
+            });
+        tblItensComanda.setSelectionMode(
+            ListSelectionModel.SINGLE_SELECTION
+        );
+        
+        spnQuantidade.setModel(
+            new javax.swing.SpinnerNumberModel(
+                1,
+                1,
+                Integer.MAX_VALUE,
+                1
+            )
+        );
+        atualizarAcoesComanda(null);
+        
+        cmbFuncionarios.setRenderer(new DefaultListCellRenderer() {
+            @Override
+            public Component getListCellRendererComponent(
+                JList<?> list,
+                Object value,
+                int index,
+                boolean isSelected,
+                boolean cellHasFocus
+            ) {
+                super.getListCellRendererComponent(
+                    list,
+                    value,
+                    index,
+                    isSelected,
+                    cellHasFocus
+                );
+                
+                if (value instanceof ResumoFuncionarioDTO funcionario) {
+                    setText(funcionario.nome());
+                }
+                
+                return this;
+            }
+        });
+        
+        cmbProdutos.setRenderer(new DefaultListCellRenderer() {
+            @Override
+            public Component getListCellRendererComponent(
+                JList<?> list,
+                Object value,
+                int index,
+                boolean isSelected,
+                boolean cellHasFocus
+            ) {
+                super.getListCellRendererComponent(
+                    list,
+                    value,
+                    index,
+                    isSelected,
+                    cellHasFocus
+                );
+                
+                if (value instanceof ResumoProdutoDTO produto) {
+                    setText(
+                        produto.nome()
+                        + " - Estoque: "
+                        + produto.quantidadeEstoque()
+                    );
+                }
+                
+                return this;
+            }
+        });
+    }
+    
+    private void carregarFuncionarios() {
+        DefaultComboBoxModel<ResumoFuncionarioDTO> modelo =
+            new DefaultComboBoxModel<>();
+
+        funcionarioService.buscarTodos()
+            .forEach(modelo::addElement);
+
+        cmbFuncionarios.setModel(modelo);
+    }
+    
+    private void carregarProdutos() {
+        DefaultComboBoxModel<ResumoProdutoDTO> modelo = 
+            new DefaultComboBoxModel<>();
+        
+        produtoService.buscarTodos()
+            .forEach(modelo::addElement);
+        cmbProdutos.setModel(modelo);
+    }   
+    
+    private void carregarComandas() {
+        List<ResumoComandaDTO> comandas = comandaService.buscarTodos();
+        
+        DefaultTableModel modelo = (DefaultTableModel) tblComandas.getModel();
+        
+        modelo.setRowCount(0);
+        
+        for (ResumoComandaDTO comanda : comandas) {
+            modelo.addRow(new Object[]{
+                comanda.id(),
+                comanda.dataHoraAbertura(),
+                comanda.dataHoraFechamento(),
+                comanda.itens().size(),
+                comanda.nomeCliente(),
+                comanda.funcionarioResponsavelNome(),
+                comanda.status(),
+                comanda.total()
+            });
+        }
+    }
+    
+    private void limparFormulario() {
+        comandaSelecionadaId = null;
+        
+        txtCliente.setText("");
+        cmbFuncionarios.setSelectedIndex(0);
+        cmbProdutos.setSelectedIndex(0);
+        spnQuantidade.setValue(1);
+        
+        tblComandas.clearSelection();
+        
+        txtCliente.requestFocusInWindow();
+        
+        
+    }
+    
+    private void carregarComandaSelecionada() {
+        int linhaSelecionada = tblComandas.getSelectedRow();
+        
+        if (linhaSelecionada < 0) {
+            comandaSelecionadaId = null;
+            limparTabelaItens();
+            atualizarAcoesComanda(null);
+            return;
+        } 
+        
+        int linhaModelo = tblComandas.convertRowIndexToModel(
+            linhaSelecionada
+        );
+        
+        comandaSelecionadaId = ((Number) tblComandas
+            .getModel()
+            .getValueAt(linhaModelo, 0))
+            .longValue();
+        
+        atualizarAcoesComanda(null);
+        
+        try {
+            comandaService.
+                buscarPorId(comandaSelecionadaId)
+                .ifPresent(comanda -> {
+                    txtCliente.setText(comanda.nomeCliente());
+                    selecionarFuncionario(comanda.funcionarioResponsavelId());
+                    preencherTabelaItens(comanda.itens());
+                    atualizarAcoesComanda(comanda.status());
+                });
+        } catch (RuntimeException e) {
+            exibirErro(e);
+        }   
+    }
+    
+    private void atualizarAcoesComanda(StatusComanda status) {
+        boolean comandaAberta = status == StatusComanda.ABERTA;
+        
+        cmbProdutos.setEnabled(comandaAberta);
+        spnQuantidade.setEnabled(comandaAberta);
+        btnAdicionarProduto.setEnabled(comandaAberta);
+        btnRemoverProduto.setEnabled(comandaAberta);
+        btnEditarComanda.setEnabled(comandaAberta);
+        btnFecharComanda.setEnabled(comandaAberta);
+        btnCancelarComanda.setEnabled(comandaAberta);
+    }
+
+    private void exibirErro(RuntimeException e) {
+        String mensagem = e.getMessage();
+
+        if (mensagem == null || mensagem.isBlank()) {
+            mensagem = "Ocorreu um erro inesperado.";
+        }
+
+        JOptionPane.showMessageDialog(
+            this,
+            mensagem,
+            "Erro",
+            JOptionPane.ERROR_MESSAGE
+        );
+    }
+    
+    private void selecionarFuncionario(Long funcionarioId) {
+        cmbFuncionarios.setSelectedIndex(-1);
+
+        for (int i = 0; i < cmbFuncionarios.getItemCount(); i++) {
+            ResumoFuncionarioDTO funcionario =
+                cmbFuncionarios.getItemAt(i);
+
+            if (Objects.equals(funcionario.id(), funcionarioId)) {
+                cmbFuncionarios.setSelectedIndex(i);
+                return;
+            }
+        }
+    }
+    
+    private void preencherTabelaItens(
+        List<ResumoItemComandaDTO> itens
+    ) {
+        itensComanda = List.copyOf(itens);
+        
+        DefaultTableModel modelo =
+            (DefaultTableModel) tblItensComanda.getModel();
+
+        modelo.setRowCount(0);
+
+        for (ResumoItemComandaDTO item : itens) {
+            modelo.addRow(new Object[]{
+                item.nomeProduto(),
+                item.quantidade(),
+                item.precoUnitario(),
+                item.subtotal()
+            });
+        }
+    }
+    
+    private void limparTabelaItens() {
+        itensComanda = List.of();
+        
+        DefaultTableModel modelo =
+            (DefaultTableModel) tblItensComanda.getModel();
+
+        modelo.setRowCount(0);
+    }
+    
+    private void selecionarProdutoDaTabela() {
+        int linhaSelecionada = tblItensComanda.getSelectedRow();
+        
+        if (linhaSelecionada < 0) {
+            return;
+        }
+        
+        int linhaModelo = tblItensComanda.convertRowIndexToModel(
+            linhaSelecionada
+        );
+        
+        if (linhaModelo >= itensComanda.size()) {
+            return;
+        }
+        
+        Long produtoId = itensComanda.get(linhaModelo).produtoId();
+        
+        for (int i = 0; i < cmbProdutos.getItemCount(); i++) {
+            ResumoProdutoDTO produto = cmbProdutos.getItemAt(i);
+            
+            if (Objects.equals(produto.id(), produtoId)) {
+                cmbProdutos.setSelectedIndex(i);
+                return;
+            }
+        }
+    }
+    
+    private void selecionarComandaNaTabela(Long comandaId) {
+        for (int i = 0; i < tblComandas.getRowCount(); i++) {
+            Long id = ((Number) tblComandas
+                .getModel()
+                .getValueAt(i, 0))
+                .longValue();
+            
+            if (Objects.equals(id, comandaId)) {
+                int linhaVisual = tblComandas.convertRowIndexToView(i);
+                tblComandas.setRowSelectionInterval(
+                    linhaVisual,
+                    linhaVisual
+                );
+                return;
+            }
+        }
+    }
+    
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btnAdicionarProduto;
-    private javax.swing.JButton btnAlterarCliente;
-    private javax.swing.JButton btnAlterarFuncionario;
+    private javax.swing.JButton btnCancelarComanda;
+    private javax.swing.JButton btnEditarComanda;
     private javax.swing.JButton btnFecharComanda;
     private javax.swing.JButton btnIniciarComanda;
     private javax.swing.JButton btnRemoverProduto;
+    private javax.swing.JComboBox<ResumoFuncionarioDTO> cmbFuncionarios;
+    private javax.swing.JComboBox<ResumoProdutoDTO> cmbProdutos;
+    private javax.swing.JLabel jLabel1;
+    private javax.swing.JLabel jLabel2;
+    private javax.swing.JLabel jLabel3;
+    private javax.swing.JLabel jLabel4;
     private javax.swing.JScrollPane jScrollPane1;
-    private javax.swing.JTable jTable1;
+    private javax.swing.JScrollPane jScrollPane2;
+    private javax.swing.JSpinner spnQuantidade;
+    private javax.swing.JTable tblComandas;
+    private javax.swing.JTable tblItensComanda;
+    private javax.swing.JTextField txtCliente;
     // End of variables declaration//GEN-END:variables
 }

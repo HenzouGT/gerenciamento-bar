@@ -5,6 +5,8 @@
 package ufmt.br.com.gerenciamentobar;
 
 import javax.swing.SwingUtilities;
+import ufmt.br.com.gerenciamentobar.comanda.ComandaService;
+import ufmt.br.com.gerenciamentobar.comanda.TelaComanda;
 import ufmt.br.com.gerenciamentobar.funcionario.TelaFuncionario;
 import ufmt.br.com.gerenciamentobar.produto.TelaProduto;
 import ufmt.br.com.gerenciamentobar.funcionario.FuncionarioService;
@@ -30,10 +32,12 @@ public class Main {
             FuncionarioService funcionarioService = factory.criarFuncionarioService();
             ProdutoService produtoService = factory.criarProdutoService();
             MesaSinucaService mesaSinucaService = factory.criarMesaSinucaService();
+            ComandaService comandaService = factory.criarComandaService();
             
             new TelaFuncionario(funcionarioService).setVisible(true);
             new TelaProduto(produtoService).setVisible(true);
             new TelaMesaSinuca(mesaSinucaService).setVisible(true);
+            new TelaComanda(comandaService, funcionarioService, produtoService).setVisible(true);
         });
     }
     

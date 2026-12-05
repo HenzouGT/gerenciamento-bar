@@ -4,6 +4,10 @@
  */
 package ufmt.br.com.gerenciamentobar.factory;
 
+import ufmt.br.com.gerenciamentobar.comanda.ComandaRepository;
+import ufmt.br.com.gerenciamentobar.comanda.ComandaService;
+import ufmt.br.com.gerenciamentobar.comanda.ComandaServiceImpl;
+import ufmt.br.com.gerenciamentobar.comanda.PostgresComandaRepository;
 import ufmt.br.com.gerenciamentobar.funcionario.FuncionarioService;
 import ufmt.br.com.gerenciamentobar.funcionario.FuncionarioServiceImpl;
 import ufmt.br.com.gerenciamentobar.funcionario.FuncionarioRepository;
@@ -39,5 +43,12 @@ public final class ServiceFactory {
     public MesaSinucaService criarMesaSinucaService() {
         MesaSinucaRepository repository = new PostgresMesaSinucaRepository();
         return new MesaSinucaServiceImpl(repository);
+    }
+    
+    public ComandaService criarComandaService() {
+        ComandaRepository repository = new PostgresComandaRepository();
+        FuncionarioRepository funcionarioRepository = new PostgresFuncionarioRepository();
+        ProdutoRepository produtoRepository = new PostgresProdutoRepository();
+        return new ComandaServiceImpl(repository, funcionarioRepository, produtoRepository);
     }
 }

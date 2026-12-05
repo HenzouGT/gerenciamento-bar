@@ -4,17 +4,12 @@
  */
 package ufmt.br.com.gerenciamentobar.comanda.dto;
 
-import java.util.List;
-import ufmt.br.com.gerenciamentobar.funcionario.Funcionario;
-
 /**
  *
  * @author HenzouGT
  */
 public record EditarComandaDTO(
-    Long id,
     String nomeCliente,
-    Funcionario funcionarioResponsavel,
-    List<ResumoItemComandaDTO> itens
+    Long funcionarioResponsavelId
 ) {
 }

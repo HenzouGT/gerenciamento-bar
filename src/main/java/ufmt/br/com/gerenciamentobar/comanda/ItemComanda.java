@@ -48,6 +48,22 @@ public class ItemComanda {
         this.subtotal = calcularSubtotal();
         this.comanda = comanda;
     }
+    
+    ItemComanda(
+        Long id,
+        Produto produto,
+        int quantidade,
+        BigDecimal precoUnitario,
+        BigDecimal subtotal,
+        Comanda comanda
+    ) {
+        this.id = id;
+        this.produto = produto;
+        this.quantidade = quantidade;
+        this.precoUnitario = precoUnitario;
+        this.subtotal = subtotal;
+        this.comanda = comanda;
+    }
 
     public void setId(Long id) {
         this.id = id;
@@ -67,6 +83,23 @@ public class ItemComanda {
         }
         
         this.quantidade += quantidade;
+        this.subtotal = calcularSubtotal();
+    }
+    
+    public void removerQuantidade(int quantidade) {
+        if (quantidade <= 0) {
+            throw new IllegalArgumentException(
+                "Quantidade deve ser maior que zero."
+            );
+        }
+        
+        if (quantidade >= this.quantidade) {
+            throw new IllegalArgumentException(
+                "A quantidade deve ser menor que a quantidade do item."
+            );
+        }
+        
+        this.quantidade -= quantidade;
         this.subtotal = calcularSubtotal();
     }
     

@@ -4,10 +4,17 @@
  */
 package ufmt.br.com.gerenciamentobar.comanda.dto;
 
+import java.math.BigDecimal;
+
 /**
  *
  * @author HenzouGT
  */
-public record ResumoItemComandaDTO() {
-
+public record ResumoItemComandaDTO(
+    Long produtoId,
+    String nomeProduto,
+    int quantidade,
+    BigDecimal precoUnitario,
+    BigDecimal subtotal
+) {
 }

@@ -4,6 +4,7 @@
  */
 package ufmt.br.com.gerenciamentobar.comanda.dto;
 
+import java.math.BigDecimal;
 import java.time.LocalDateTime;
 import java.util.List;
 import ufmt.br.com.gerenciamentobar.comanda.StatusComanda;
@@ -19,6 +20,8 @@ public record ResumoComandaDTO(
     StatusComanda status,
     String nomeCliente,
     Long funcionarioResponsavelId,
-    List<ResumoItemComandaDTO> itens
+    String funcionarioResponsavelNome,
+    List<ResumoItemComandaDTO> itens,
+    BigDecimal total
 ) {
 }

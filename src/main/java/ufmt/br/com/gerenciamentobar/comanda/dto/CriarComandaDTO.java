@@ -4,21 +4,12 @@
  */
 package ufmt.br.com.gerenciamentobar.comanda.dto;
 
-import java.time.LocalDateTime;
-import java.util.List;
-import ufmt.br.com.gerenciamentobar.comanda.StatusComanda;
-
 /**
  *
  * @author HenzouGT
  */
 public record CriarComandaDTO(
-    Long id,
-    LocalDateTime dataHoraAbertura,
-    LocalDateTime dataHoraFechamento,
-    StatusComanda status,
     String nomeCliente,
-    Long funcionarioResponsavelId,
-    List<ResumoItemComandaDTO> itens
+    Long funcionarioResponsavelId
 ) {
 }
