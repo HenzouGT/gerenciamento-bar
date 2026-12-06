@@ -4,7 +4,7 @@ Trabalho final da disciplina de Programação Orientada a Objetos — UFMT, 2026
 
 ### Resumo e Configurações
 
-O projeto é uma aplicação desktop Java Swing para gerenciar funcionários,
+O projeto é uma aplicação desktop Java Swing, com maven, para gerenciar funcionários,
 produtos, fornecedores, mesas de sinuca e comandas de um bar. Os dados são armazenados
 em um banco PostgreSQL, rodando em um container docker. As configurações 
 estão em 'compose.yml'.
