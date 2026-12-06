@@ -17,13 +17,13 @@ public class MesaSinuca {
     private StatusMesaSinuca status = StatusMesaSinuca.LIVRE;    
     
     public MesaSinuca(int numero, BigDecimal valorHora, StatusMesaSinuca status) {
-        this.numero = numero;
-        this.valorHora = valorHora;
-        this.status = status;
+        this.numero = validarNumero(numero);
+        this.valorHora = validarValorHora(valorHora);
+        this.status = validarStatus(status);
     }
     
     public void setId(Long id) {
-        this.id = id;
+        this.id = validarId(id);
     }
 
     public Long getId() {
@@ -31,7 +31,7 @@ public class MesaSinuca {
     }
     
     public void setNumero(int numero) {
-        this.numero = numero;
+        this.numero = validarNumero(numero);
     }
     
     public int getNumero() {
@@ -43,7 +43,7 @@ public class MesaSinuca {
     }
     
     public void setValorHora(BigDecimal valorHora) {
-        this.valorHora = valorHora;
+        this.valorHora = validarValorHora(valorHora);
     }
     
     public BigDecimal getValorHora() {
@@ -64,6 +64,46 @@ public class MesaSinuca {
     
     public boolean isDisponivel() {
         return status == StatusMesaSinuca.LIVRE;
+    }
+    
+    private Long validarId(Long id) {
+        if (id == null || id <= 0) {
+            throw new IllegalArgumentException(
+                "O ID da mesa de sinuca é inválida."
+            );
+        }
+        
+        return id;
+    }
+    
+    private int validarNumero(int numero) {
+        if (numero <= 0) {
+            throw new IllegalArgumentException(
+                "O número da mesa de sinuca é inválido."
+            );
+        }
+        
+        return numero;
+    }
+    
+    private BigDecimal validarValorHora(BigDecimal valorHora) {
+        if (valorHora == null || valorHora.compareTo(BigDecimal.ZERO) <= 0) {
+            throw new IllegalArgumentException(
+                "Valor hora deve ser maior que zero."
+            );
+        }
+        
+        return valorHora;
+    }
+    
+    private StatusMesaSinuca validarStatus(StatusMesaSinuca status) {
+        if (status == null) {
+            throw new IllegalArgumentException(
+                "O status da mesa de sinuca é inválido."
+            );
+        }
+        
+        return status;
     }
 }
 

@@ -621,8 +621,8 @@ public class TelaComanda extends javax.swing.JFrame {
         comandaSelecionadaId = null;
         
         txtCliente.setText("");
-        cmbFuncionarios.setSelectedIndex(0);
-        cmbProdutos.setSelectedIndex(0);
+        cmbFuncionarios.setSelectedIndex(-1);
+        cmbProdutos.setSelectedIndex(-1);   
         spnQuantidade.setValue(1);
         
         tblComandas.clearSelection();

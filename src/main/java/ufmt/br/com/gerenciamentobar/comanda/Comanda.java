@@ -115,6 +115,12 @@ public class Comanda {
     }
 
     public void adicionarItem(Produto produto, int quantidade) {
+        if (status != StatusComanda.ABERTA) {
+            throw new IllegalArgumentException(
+                "Só é possível adicionar um item à comandas abertas."
+            );
+        }
+        
         Optional<ItemComanda> itemExistente = itens
                 .stream()
                 .filter(i -> i.getProduto().equals(produto))
@@ -132,6 +138,12 @@ public class Comanda {
     }
     
     public void removerItem(Produto produto, int quantidade) {
+        if (status != StatusComanda.ABERTA) {
+            throw new IllegalArgumentException(
+                "Só é possível remover um item de comandas abertas."
+            );
+        }
+        
         if (quantidade <= 0) {
             throw new IllegalArgumentException(
                 "A quantidade deve ser maior que zero."

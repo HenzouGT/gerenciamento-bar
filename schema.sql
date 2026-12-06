@@ -91,7 +91,7 @@ CREATE TABLE comanda (
     data_hora_fechamento TIMESTAMP WITHOUT TIME ZONE,
     status status_comanda NOT NULL DEFAULT 'ABERTA',
     nome_cliente VARCHAR(150) NOT NULL,
-    funcionario_responsavel_id BIGINT,
+    funcionario_responsavel_id BIGINT NOT NULL,
 
     CONSTRAINT pk_comanda PRIMARY KEY (id),
     CONSTRAINT fk_comanda_funcionario_responsavel
